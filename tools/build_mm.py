@@ -67,7 +67,9 @@ a = rep(a, "'public/catalog_chapinero', 'public/catalog_modelia', 'public/logo'"
 a = rep(a, "const GER_PIN_EXTRA = '3sdthmiu';", "const GER_PIN_EXTRA = '';   /* sin PIN alterno */", expect=1)
 a = rep(a, "if (c !== AMK_PIN) {", "if (c !== String(u.pin)) {", expect=1)
 a = rep(a, "    goSede(u, u.sede);\n", "    goSede(u, SEDE);\n", expect=1)
-i, j = a.index('\n/* ================= AMINK · Sedes independientes'), a.rindex('</script>')
+i = a.index('\n/* ================= AMINK · Sedes independientes')
+_fin = "try { amkBadge(); } catch (e) { } return out; }; })();\n"   # última línea de patches/sedes.js
+j = a.index(_fin, i) + len(_fin)
 a = a[:i] + (MM / 'patches/unico.js').read_text(encoding='utf-8') + a[j:]
 for bad in ('chapinero', 'modelia', 'qgnmoeyrbic', 'AMK_PIN', '3sdthmiu'):
     left = [m.start() for m in re.finditer(bad, a, flags=re.I)]
